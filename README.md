@@ -101,6 +101,18 @@
 
 ---
 
+## 使用的模型
+
+### 1. 麻将决策 AI（Mortal 深度强化学习）
+- **Mortal-S42 v4 ONNX（内置推荐，约 42 MB）**：默认通过 `onnxruntime-node` 本地推理，无需额外安装 Python 或外部运行器，支持在设置页从 Hugging Face（`xzhe121/Mortal-S42-onnx`）或国内镜像（`hf-mirror.com`）一键下载 `mortal-s42-v4.onnx`。
+- **Mortal 298k PyTorch 权重（可选外部运行）**：支持挂载 `mortal_298k.pth`（`VoidShine/mortal-298k`）或自定义 `.onnx` / `.pth` / `.pt` 模型文件。
+
+### 2. AI 教练复盘（大语言模型）
+- **在线 OpenAI 兼容 API**：默认预设 `ds-flash-4.1`（Base URL：`https://api.deepseek.com/v1`），可自由配置为任意 OpenAI 兼容服务（如 DeepSeek、OpenAI 等）。
+- **本地离线 Ollama**：默认预设 `qwen2.5:7b`（`http://127.0.0.1:11434/v1`），支持在界面中自动检测本地 Ollama 服务并拉取或切换其他模型。
+
+---
+
 ## 技术栈
 
 - **桌面框架**：Electron 36 + `electron-builder`
