@@ -2068,7 +2068,7 @@ export const FullWorkspace: React.FC<FullWorkspaceProps> = ({
                         if (e.target.value !== 'custom') setOllamaTargetModel(e.target.value);
                       }}
                     >
-                      <option value="qwen2.5:7b">qwen2.5:7b (推荐 · RTX 2080 流畅 · 约4.7GB)</option>
+                      <option value="qwen2.5:7b">qwen2.5:7b (推荐 · 8GB 显存流畅 · 约4.7GB)</option>
                       <option value="qwen2.5:3b">qwen2.5:3b (轻量快速 · 约1.9GB)</option>
                       <option value="deepseek-r1:7b">deepseek-r1:7b (深度推理 · 约4.7GB)</option>
                       <option value="custom">自定义模型名称...</option>

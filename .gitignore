@@ -1,24 +1,35 @@
 # Dependencies
 node_modules/
 
-# Build & release artifacts
+# Build & Electron packaging outputs
 dist/
 dist-electron/
 release/
 
-# Logs & temp files
-*.log
-npm-debug.log*
-*.tmp
-coverage/
-
-# AI model weights (downloaded at runtime)
+# AI model weights & large binaries
 *.onnx
 *.pth
 *.pt
+*.bin
+*.exe
+*.msi
+*.tmp
 
-# Environment & OS files
+# Logs & local runtime state
+*.log
+npm-debug.log*
+coverage/
+logs/
+certs/
+settings.json
+coach-cache.json
+
+# Environment & secrets
 .env
 .env.*
+
+# OS & editor files
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/

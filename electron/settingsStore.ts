@@ -34,7 +34,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
     },
     {
       id: 'ollama-local',
-      name: '本地 Ollama (RTX 2080 离线免费)',
+      name: '本地 Ollama (离线免费)',
       kind: 'local',
       baseUrl: 'http://127.0.0.1:11434/v1',
       apiKey: 'ollama',
