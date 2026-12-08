@@ -40,7 +40,7 @@ jobs:
         run: |
           $ErrorActionPreference = "Continue"
           chcp 65001 | Out-Null
-          npx electron-builder --win --x64 --config.win.signAndEditExecutable=false 2>&1 | Tee-Object -FilePath eb.log
+          npx electron-builder --win --x64 --publish never --config.win.signAndEditExecutable=false 2>&1 | Tee-Object -FilePath eb.log
           $code = $LASTEXITCODE
           if ($code -ne 0) {
             $tail = (Get-Content eb.log -Tail 15) -join " | "
