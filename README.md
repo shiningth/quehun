@@ -1,5 +1,7 @@
 # 雀魂四麻牌效与 AI 复盘助手 (`quehun-assistant`)
 
+[![GitHub Downloads](https://img.shields.io/github/downloads/shiningth/quehun/total?label=Downloads&color=blue)](https://github.com/shiningth/quehun/releases/tag/latest)
+
 > [!IMPORTANT]
 > **不支持 Steam 客户端，仅支持雀魂网页版登录。**
 
