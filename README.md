@@ -122,7 +122,9 @@
 
 ---
 
-## 快速开始
+## 源码开发与本地打包（开发者）
+
+> 普通用户请直接前往 [Releases · Latest Build](https://github.com/shiningth/quehun/releases/tag/latest) 下载 `.exe` 运行，无需配置以下开发环境。
 
 ### 环境要求
 
