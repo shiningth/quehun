@@ -6,6 +6,19 @@
 
 ---
 
+## 界面预览
+
+### 牌谱复盘工作区
+![牌谱复盘工作区](./docs/screenshots/replay-workspace.png)
+
+### 牌效与攻防沙盒
+![牌效与攻防沙盒](./docs/screenshots/sandbox-ev.png)
+
+### 引擎与策略设置（Mortal / LLM 教练）
+![引擎与策略设置](./docs/screenshots/settings-engines.png)
+
+---
+
 ## 核心功能
 
 - **牌效与攻防 EV 引擎（`src/core/`）**
