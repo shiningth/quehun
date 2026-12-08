@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build & release artifacts
+dist/
+dist-electron/
+release/
+
+# Logs & temp files
+*.log
+npm-debug.log*
+*.tmp
+coverage/
+
+# AI model weights (downloaded at runtime)
+*.onnx
+*.pth
+*.pt
+
+# Environment & OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db

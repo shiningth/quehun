@@ -1,0 +1,98 @@
+{
+  "name": "quehun-assistant",
+  "version": "0.1.0",
+  "author": "Quehun Assistant",
+  "description": "雀魂四麻牌效与攻防 EV 桌面助手",
+  "main": "dist-electron/electron/main.js",
+  "scripts": {
+    "dev:renderer": "vite",
+    "build:main": "node -e \"require('node:fs').rmSync('dist-electron',{recursive:true,force:true})\" && tsc -p tsconfig.main.json",
+    "build:renderer": "vite build",
+    "build": "npm.cmd run build:main && npm.cmd run build:renderer",
+    "dev": "concurrently -k \"npm.cmd run dev:renderer\" \"npm.cmd run build:main && wait-on http://localhost:5173 && cross-env NODE_ENV=development electron --no-sandbox .\"",
+    "start": "npm.cmd run build && electron --no-sandbox .",
+    "dist:dir": "npm.cmd run build && electron-builder --win --x64 --dir",
+    "dist:win": "npm.cmd run build && electron-builder --win --x64",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.main.json --noEmit"
+  },
+  "dependencies": {
+    "http-mitm-proxy": "^1.1.0",
+    "onnxruntime-node": "^1.31.1",
+    "protobufjs": "^8.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.18",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^36.2.1",
+    "electron-builder": "^26.18.0",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.3",
+    "wait-on": "^8.0.3"
+  },
+  "build": {
+    "appId": "com.quehun.assistant",
+    "productName": "雀魂四麻牌效与AI复盘助手",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/onnxruntime-node/**/*",
+      "node_modules/http-mitm-proxy/**/*"
+    ],
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json",
+      "!node_modules/onnxruntime-node/bin/napi-v6/darwin/**/*",
+      "!node_modules/onnxruntime-node/bin/napi-v6/linux/**/*",
+      "!node_modules/onnxruntime-node/bin/napi-v6/win32/arm64/**/*",
+      "!**/*.onnx",
+      "!**/*.pth",
+      "!**/*.pt",
+      "!**/*.tmp",
+      "!release/**/*",
+      "!tests/**/*",
+      "!src/**/*",
+      "!electron/**/*"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "雀魂四麻牌效与AI复盘助手",
+      "artifactName": "quehun-assistant-${version}-win-x64-setup.exe"
+    },
+    "portable": {
+      "artifactName": "quehun-assistant-${version}-win-x64-portable.exe"
+    }
+  }
+}
