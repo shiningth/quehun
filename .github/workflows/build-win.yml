@@ -36,7 +36,17 @@ jobs:
         run: npm run build
 
       - name: Package Windows installer & portable exe
-        run: npx electron-builder --win --x64 --config.win.signAndEditExecutable=false
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Continue"
+          chcp 65001 | Out-Null
+          npx electron-builder --win --x64 --config.win.signAndEditExecutable=false 2>&1 | Tee-Object -FilePath eb.log
+          $code = $LASTEXITCODE
+          if ($code -ne 0) {
+            $tail = (Get-Content eb.log -Tail 15) -join " | "
+            Write-Output "::error::electron-builder failed ($code): $tail"
+            exit $code
+          }
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: false
 
